@@ -1,3 +1,4 @@
+
 package com.godmenu;
 
 import net.fabricmc.api.ClientModInitializer;
@@ -13,15 +14,21 @@ public class GodMenuClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         openMenu = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.god_menu.open", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT,
-                KeyBinding.Category.MISC
+                "key.god_menu.open",
+                InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_B,
+                "category.god_menu"
         ));
+
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMenu.wasPressed()) {
-                if (client.player != null && client.world != null && client.isInSingleplayer()) {
+                if (client.player != null
+                        && client.world != null
+                        && client.isInSingleplayer()) {
                     client.setScreen(new GodMenuScreen());
                 }
             }
         });
     }
 }
+
