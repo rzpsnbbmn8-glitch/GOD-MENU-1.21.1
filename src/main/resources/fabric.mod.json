@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "god_menu",
+  "version": "${version}",
+  "name": "GOD MENU 1.21.1",
+  "description": "A singleplayer-only utility and creative admin menu.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.godmenu.GodMenuClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
